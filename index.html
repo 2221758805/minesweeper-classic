@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扫雷游戏 - Minesweeper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>💣 扫雷游戏</h1>
+
+        <div class="game-header">
+            <div class="header-section">
+                <label for="difficulty">难度:</label>
+                <select id="difficulty">
+                    <option value="beginner">初级 (9×9, 10个雷)</option>
+                    <option value="intermediate" selected>中级 (16×16, 40个雷)</option>
+                    <option value="expert">高级 (16×30, 99个雷)</option>
+                    <option value="custom">自定义</option>
+                </select>
+            </div>
+
+            <div class="header-section custom-settings" id="customSettings" style="display: none;">
+                <label>行:</label>
+                <input type="number" id="customRows" min="5" max="30" value="16">
+                <label>列:</label>
+                <input type="number" id="customCols" min="5" max="40" value="16">
+                <label>雷数:</label>
+                <input type="number" id="customMines" min="1" max="200" value="40">
+            </div>
+
+            <div class="header-section">
+                <button id="newGameBtn">🔄 新游戏</button>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <div class="info-item">
+                <span class="info-label">🚩 剩余雷数:</span>
+                <span id="mineCounter" class="counter">40</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">⏱️ 时间:</span>
+                <span id="timer" class="counter">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">🎮 状态:</span>
+                <span id="gameStatus">准备就绪</span>
+            </div>
+        </div>
+
+        <div id="gameBoard" class="game-board"></div>
+
+        <div class="game-instructions">
+            <h3>🎮 游戏说明:</h3>
+            <ul>
+                <li>左键点击: 揭开格子</li>
+                <li>右键点击: 插旗/取消插旗</li>
+                <li>第一次点击保证不会是雷</li>
+                <li>数字表示周围8格的雷数</li>
+                <li>揭开所有非雷格子即可获胜</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="minesweeper.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
